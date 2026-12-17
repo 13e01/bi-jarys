@@ -1,0 +1,48 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>КОРПОРАТИВТІҢ ЕҢ ҮЗДІК БИШІСІ — 2027</title>
+<link rel="stylesheet" href="src/styles.css">
+</head><body><main id="screen"><div class="frame"></div><div class="snow" id="snow"></div><header><div class="eyebrow">ЖАҢА ЖЫЛДЫҚ ШОУ · 2027</div><h1 id="gameTitle" class="title logo-title" aria-label="КОРПОРАТИВТІҢ ЕҢ ҮЗДІК БИШІСІ"><span class="kz-logo-line kz-logo-top">КОРПОРАТИВТІҢ</span><span class="kz-logo-line kz-logo-middle">ЕҢ ҮЗДІК</span><span class="kz-logo-line kz-logo-bottom">БИШІСІ</span></h1><div class="sub">БІР МИНУТ. БИ АЛАҢЫ СЕНІКІ.</div></header><div class="year">2027</div>
+<div class="ram" role="img" aria-label="Смокинг киген қошқар"></div>
+<div class="wheelarea"><div class="wheelwrap"><canvas id="wheel" width="1000" height="1000"></canvas><svg class="pointer" viewBox="0 0 100 130" aria-hidden="true"><defs><linearGradient id="arrowgold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffbe1"/><stop offset=".25" stop-color="#ffdc8c"/><stop offset=".55" stop-color="#b6782b"/><stop offset=".80" stop-color="#f6d17a"/><stop offset="1" stop-color="#8f4e15"/></linearGradient></defs><path d="M10 7 Q50-4 90 7L50 123Z" fill="#57300e" stroke="#eac06f" stroke-width="3"/><path d="M10 7L50 113 90 7 50 17Z" fill="url(#arrowgold)" stroke="#ffe9a8" stroke-width="2"/><path d="M50 17L50 113 90 7" fill="#fff2d1" opacity=".2"/><circle cx="50" cy="29" r="8" fill="#593414" stroke="#ffdc91" stroke-width="3"/></svg></div></div><div class="controls"><button class="primary" id="spin">АЙНАЛДЫРУ</button><button class="minor" id="full" title="Толық экран"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><button class="minor" id="gear" title="Баптаулар"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.4" fill="currentColor"/><ellipse cx="17" cy="16" rx="3" ry="2.4" fill="currentColor"/></svg></button><button class="minor" id="reset" title="Қайта бастау"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 10.5A8.5 8.5 0 1 0 20 16M20.5 4v6.5H14"/></svg></button></div><div class="brand">MEDET IBADULLA</div><div class="hint" id="hint">БОС ОРЫН — АЙНАЛДЫРУ · G — БАПТАУЛАР · ESC — АРТҚА</div><div class="result" id="result"><div class="miniRam" role="img" aria-label="Билеп тұрған қошқар"></div><div class="label">СІЗДІҢ БИІҢІЗ</div><h2 id="danceName"></h2><p id="songName"></p><div class="time" id="clock">01:00</div><div class="progress"><div id="progressFill"></div></div><div class="buttons"><button class="primary" id="play">МУЗЫКАНЫ ҚАЙТАЛАУ</button><button class="minor" id="back">ДӨҢГЕЛЕККЕ ОРАЛУ</button></div><p id="audioNote" style="font-size:1cqw;color:#c4d4ed"></p></div><div class="confetti" id="confetti"></div></main>
+
+<section id="settings" aria-labelledby="settingsTitle">
+ <form class="panel" id="settingsForm">
+  <h1 id="settingsTitle">Ойын баптаулары</h1>
+  <div class="toptools">
+   <button type="submit" id="close">Қолдану</button>
+   <button type="button" id="cancelSettings">Болдырмау</button>
+  </div>
+  <fieldset>
+   <legend>Басты экран</legend>
+   <label>Ойын атауы <input id="titleInput" type="text" required maxlength="120"></label>
+   <div id="hostImageInput"></div>
+  </fieldset>
+  <fieldset>
+   <legend>Таңдау тәртібі</legend>
+   <label><input type="checkbox" id="randomMode"> Кездейсоқ таңдау</label>
+   <label id="repeatOption"><input type="checkbox" id="noRepeat"> Таңдалған билер қайталанбасын</label>
+   <div id="sequenceEditor" hidden>
+    <p>Секторларды шығу ретімен таңдаңыз. Тізім соңынан кейін ойын басына оралады.</p>
+    <ol id="sequence"></ol>
+    <button type="button" id="addSequence">Тізімге қадам қосу</button>
+   </div>
+   <label>Би ұзақтығы
+    <select id="duration"><option>20</option><option>30</option><option>45</option><option>60</option></select> сек.
+   </label>
+  </fieldset>
+  <fieldset>
+   <legend>Дөңгелек секторлары</legend>
+   <div id="tracks"></div>
+   <button type="button" id="addSector">Сектор қосу</button>
+  </fieldset>
+  <section class="export-box">
+   <button type="button" id="saveGame">Сақтау</button>
+   <label id="overwriteOption" hidden><input type="checkbox" id="overwrite"> Ашық HTML файлын қайта жазу</label>
+   <div id="exportStatus" role="status"></div>
+  </section>
+ </form>
+</section>
+<script id="defaults" src="src/defaults.js"></script>
+<script id="savedSettings" type="application/json">null</script>
+<script src="src/game.js"></script>
+<script src="src/settings.js"></script>
+</body></html>
